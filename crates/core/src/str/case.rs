@@ -11,8 +11,7 @@ pub(super) fn delimited(value: &str, delimiter: char) -> String {
             continue;
         }
 
-        let c = if word_starts { c.to_ascii_uppercase() } else { c };
-        if c.is_ascii_uppercase() && !words.is_empty() {
+        if (c.is_ascii_uppercase() || word_starts && c.is_alphabetic()) && !words.is_empty() {
             words.push(delimiter);
         }
         words.push(c);

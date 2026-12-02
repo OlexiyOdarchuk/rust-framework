@@ -504,6 +504,10 @@ mod tests {
     #[case("Foo-Bar", "foo-_bar")]
     #[case("Foo_Bar", "foo__bar")]
     #[case("ŻółtaŁódka", "żółtałódka")]
+    #[case("żółta łódka", "żółta_łódka")]
+    #[case("café élan", "café_élan")]
+    #[case("моя перша нотатка", "моя_перша_нотатка")]
+    #[case("version 2 release", "version2_release")]
     #[case("userName", "user_name")]
     #[case("lowercase", "lowercase")]
     #[case("", "")]
@@ -515,6 +519,7 @@ mod tests {
     #[case("LaravelPhpFramework", "laravel-php-framework")]
     #[case("Laravel Php Framework", "laravel-php-framework")]
     #[case("Laravel ❤ Php Framework", "laravel❤-php-framework")]
+    #[case("Laravel Élan Vital", "laravel-élan-vital")]
     #[case("", "")]
     fn kebab_case_joins_words_with_dashes(#[case] value: &str, #[case] expected: &str) {
         assert_eq!(value.kebab(), expected);
